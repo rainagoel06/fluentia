@@ -1,0 +1,66 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+
+:root {
+  --fog: 250 248 243;          /* #FAF8F3 Warm Ivory background */
+  --paper: 255 255 255;        /* #FFFFFF Pure White card/editor */
+  --ink: 41 35 49;             /* #292331 Dark Ink text */
+  --moss: 117 108 126;        /* #756C7E Muted Purple Gray text */
+  --line: 221 214 230;        /* #DDD6E6 Soft Border */
+  --deep: 36 19 50;           /* #241332 Deep Purple */
+  --pine: 75 46 115;          /* #4B2E73 Rich Purple */
+  --violet: 128 97 168;       /* #8061A8 Soft Purple */
+  --butter: 244 223 160;      /* #F4DFA0 Pastel Butter Yellow */
+  --butter-hover: 238 211 138;
+  --cream: 251 243 210;       /* #FBF3D2 Soft Butter */
+  --lavender: 238 232 245;    /* #EEE8F5 Pale Lavender */
+  --terra: 224 90 90;         /* Muted Coral for errors */
+  --jade: 244 223 160;        /* NO GREEN - mapped to pastel yellow */
+}
+
+.dark {
+  --fog: 26 16 38;
+  --paper: 38 24 54;
+  --ink: 245 240 250;
+  --moss: 175 165 190;
+  --line: 64 48 84;
+  --deep: 24 12 36;
+  --pine: 75 46 115;
+  --violet: 148 116 192;
+  --butter: 244 223 160;
+  --butter-hover: 238 211 138;
+  --cream: 48 34 66;
+  --lavender: 52 38 72;
+  --terra: 239 110 110;
+  --jade: 244 223 160;
+}
+
+body {
+  @apply bg-fog text-ink antialiased font-sans selection:bg-butter/40;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-pine {
+    @apply btn bg-pine text-white hover:bg-pine/90 shadow-sm font-medium;
+  }
+  .btn-rich {
+    @apply btn bg-pine text-white hover:bg-pine/90 shadow-sm font-medium;
+  }
+  .btn-butter {
+    @apply btn bg-butter text-ink hover:bg-butter-hover shadow-sm font-semibold;
+  }
+  .btn-violet {
+    @apply btn bg-deep text-white hover:bg-pine shadow-sm font-medium;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-paper text-ink hover:bg-lavender/50;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-violet focus:ring-2 focus:ring-violet/20 transition placeholder:text-moss/60;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-paper shadow-sm;
+  }
+}
